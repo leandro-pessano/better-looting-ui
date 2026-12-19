@@ -1,0 +1,1 @@
+<DataTrigger Binding="{Binding Object.IconName}" Value="@@icon@@"><Setter Property="Foreground" Value="@@color:junk@@"/></DataTrigger>

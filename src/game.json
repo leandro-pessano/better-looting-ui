@@ -1,0 +1,22 @@
+{
+  "cursor": {
+    "file": "Mods/MainUI/GUI/Pages/CursorText_c.xaml",
+    "sha256": "231994bdf9e8b3db80af242447ba39e04c4acbca4f3230f8be6d740d180f5a88"
+  },
+  "mouse": {
+    "file": "Mods/MainUI/GUI/Pages/CursorText.xaml",
+    "sha256": "edf170961863013e30f6460e710d18602137d9697004223398b790a3259a542e"
+  },
+  "search": {
+    "file": "Mods/MainUI/GUI/Pages/ActiveSearch_c.xaml",
+    "sha256": "9dde9bc3887d7b74327bea37b1503d4ebe04dd4b665c4851e71dc4741d4c96d2"
+  },
+  "world": {
+    "file": "Mods/MainUI/GUI/Pages/WorldTooltips.xaml",
+    "sha256": "e8636c7cf2729abea7d31965f5b53cf4fd9424053f9d6ff4017fef1766506b19"
+  },
+  "hud": {
+    "file": "Public/Game/GUI/Library/SharedAnimations.xaml",
+    "sha256": "4ef30de1c64dc683734522b603100648ceeee76f83877db8e0c85946edb557e6"
+  }
+}

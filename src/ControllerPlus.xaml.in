@@ -1,0 +1,8 @@
+@@include:state@@  <ls:State Name = "PlayerWorldContext" Layout = "Common" Owner = "Player" ModType="Override">
+            <ls:State.Widgets>
+                <ls:StateWidget Filename="/MainUI;component/Pages/WorldContextMenu.xaml" Layer="Notifications"/>
+                <ls:StateWidget Filename="ASLSWorldController.xaml" Layer="HUD"/>
+            </ls:State.Widgets>
+        </ls:State>
+</ls:StateMachine.States>
+</ls:StateMachine>

@@ -1,0 +1,87 @@
+@@game:hud:0:552@@                    xmlns:noesis="clr-namespace:NoesisGUIExtensions;assembly=Noesis.GUI.Extensions" mc:Ignorable="d">
+        <DataTemplate x:Key="BLUICursorTemplate">
+            <DataTemplate.Resources>
+  @@indent:markers@@
+
+@@include:filter@@
+
+
+
+@@game:cursor:961:1872@@            
+
+
+</DataTemplate.Resources>
+
+            <Grid>
+                <Canvas Width="0" Height="0" Opacity="0" IsHitTestVisible="False" Focusable="False">
+    <ItemsControl x:Name="ASLSCursorAll" ItemsSource="{Binding CurrentPlayer.CurrentTarget.LootInventory.Slots}" ItemTemplate="{StaticResource ASLSAllMarkerTemplate}" ItemContainerStyle="{StaticResource ASLSAllMarkerPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" Focusable="False" IsHitTestVisible="False"/>
+    
+<ItemsControl x:Name="ASLSCursorUseful" ItemsSource="{Binding CurrentPlayer.CurrentTarget.LootInventory.Slots}" ItemTemplate="{StaticResource ASLSAllMarkerTemplate}" ItemContainerStyle="{StaticResource ASLSUsefulMarkerPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" Focusable="False" IsHitTestVisible="False"/>
+  <TextBlock x:Name="ASLSCursorUsefulCount" Text="{Binding ActualHeight, ElementName=ASLSCursorUseful, FallbackValue=?}" Visibility="Visible"/>
+  <TextBlock x:Name="ASLSCursorAllCount" Text="{Binding ActualHeight, ElementName=ASLSCursorAll, FallbackValue=?}" Visibility="Visible"/>
+  </Canvas>
+                <Grid x:Name="infoPanel" Visibility="{Binding HasInputEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}, Converter={StaticResource BoolToVisibleConverter}}">
+@@game:cursor:3053:6272@@                                                                   CapabilitiesCollection="{Binding DataContext.CurrentPlayer.SelectedCharacter.PlayerCharacterProperties.ModifiedCapabilities, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}}"
+                                                                   CharacterIsInTurnBasedMode="{Binding DataContext.CurrentPlayer.SelectedCharacter.InTurnBasedMode, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}}"
+                                                                   CharacterIsShapeshifted="{Binding DataContext.CurrentPlayer.SelectedCharacter.IsShapeShifted, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}}"
+                                                                   PlayerCurrentTaskType="{Binding DataContext.CurrentPlayer.UIData.ActiveTask.PreviewType, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}}"/>
+                                        </b:Interaction.Behaviors>
+
+
+                                        <ItemsControl x:Name="CapabilitiesErrors" ItemsSource="{Binding DataContext.CurrentPlayer.SelectedCharacter.PlayerCharacterProperties.ModifiedCapabilities, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}}"
+@@game:cursor:10409:11706@@                                        <TextBlock x:Name="TargetCantBeHealedError" Style="{StaticResource CursorErrorTextStyle}" Visibility="{Binding DataContext.CurrentPlayer.UIData.ActiveTask.TargetCanBeHealed, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ls:UIWidget}}, Converter={StaticResource BoolToCollapsedConverter}}" MaxWidth="{Binding ActualWidth, ElementName=BelowTheCursorSection}">
+@@game:cursor:22479:6205@@                
+@@game:cursor:28700:9087@@                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding CurrentPlayer.UIData.ActiveTask.ContainerState}" Value="NotExplored"/>
+                        <Condition Binding="{Binding CurrentPlayer.CurrentTarget.IsContainer, FallbackValue=False}" Value="True"/>
+                        <Condition Binding="{Binding CurrentPlayer.CurrentTarget.HasLoot, FallbackValue=True}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+@@game:cursor:37018:405@@                </MultiDataTrigger>
+
+                <MultiDataTrigger>
+  <MultiDataTrigger.Conditions>
+    <Condition Binding="{Binding CurrentPlayer.UIData.ActiveTask.ContainerState}" Value="NotExplored"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.IsContainer, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.HasLoot, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.LootInventory.Slots.Count, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/>
+    <Condition Binding="{Binding Text, ElementName=ASLSCursorUsefulCount}" Value="0"/>
+  </MultiDataTrigger.Conditions>
+  @@game:cursor:37038:194@@
+@@game:cursor:37254:74@@
+@@game:cursor:37350:71@@
+</MultiDataTrigger>
+<MultiDataTrigger>
+  <MultiDataTrigger.Conditions>
+    <Condition Binding="{Binding CurrentPlayer.UIData.ActiveTask.ContainerState}" Value="NotExplored"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.IsContainer, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.HasLoot, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.LootInventory.Slots.Count, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/>
+    <Condition Binding="{Binding Text, ElementName=ASLSCursorAllCount}" Value="0"/>
+  </MultiDataTrigger.Conditions>
+  <Setter TargetName="ContainerInfo" Property="Text" Value="*"/><Setter TargetName="ContainerInfo" Property="Visibility" Value="Visible"/><Setter TargetName="ContainerInfo" Property="Margin" Value="0"/>
+</MultiDataTrigger>
+<MultiDataTrigger>
+  <MultiDataTrigger.Conditions>
+    <Condition Binding="{Binding CurrentPlayer.UIData.ActiveTask.ContainerState}" Value="Explored"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.IsContainer, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.HasLoot, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.LootInventory.Slots.Count, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/>
+    <Condition Binding="{Binding Text, ElementName=ASLSCursorUsefulCount}" Value="0"/>
+  </MultiDataTrigger.Conditions>
+  @@game:cursor:37038:194@@
+@@game:cursor:37254:74@@
+@@game:cursor:37350:71@@
+</MultiDataTrigger>
+<MultiDataTrigger>
+  <MultiDataTrigger.Conditions>
+    <Condition Binding="{Binding CurrentPlayer.UIData.ActiveTask.ContainerState}" Value="Explored"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.IsContainer, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.HasLoot, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding CurrentPlayer.CurrentTarget.LootInventory.Slots.Count, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/>
+    <Condition Binding="{Binding Text, ElementName=ASLSCursorAllCount}" Value="0"/>
+  </MultiDataTrigger.Conditions>
+@@game:cursor:38350:76@@
+</MultiDataTrigger>
+
+@@game:cursor:37787:12186@@    @@include:hud@@</ResourceDictionary>

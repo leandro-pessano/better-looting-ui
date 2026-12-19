@@ -1,0 +1,13 @@
+<Style x:Key="ASLSUsefulMarkerPresenter" TargetType="ContentPresenter" BasedOn="{StaticResource ASLSAllMarkerPresenter}">
+  <Setter Property="Visibility" Value="Visible"/>
+  <Style.Triggers>
+@@junk:hide@@
+  <DataTrigger Binding="{Binding Object.IsContainer, FallbackValue=True}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.IsStoryItem, FallbackValue=True}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.IsEquipment, FallbackValue=True}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="Uncommon"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="Rare"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="VeryRare"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="Legendary"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+  </Style.Triggers>
+</Style>

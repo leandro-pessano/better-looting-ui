@@ -1,0 +1,48 @@
+<Style x:Key="ASLSPreviewSlotPresenter" TargetType="ContentPresenter"><Setter Property="Opacity" Value="1"/><Setter Property="Margin" Value="0"/></Style>
+<Style x:Key="ASLSPreviewIconOpacityStyle" TargetType="Border">
+  <Setter Property="Opacity" Value="1"/>
+  <Setter Property="Margin" Value="0"/>
+  <Style.Triggers>
+@@junk:dim@@
+  <DataTrigger Binding="{Binding Object.IsContainer, FallbackValue=True}" Value="True"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.IsStoryItem, FallbackValue=True}" Value="True"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.IsEquipment, FallbackValue=True}" Value="True"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="Uncommon"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="Rare"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="VeryRare"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  <DataTrigger Binding="{Binding Object.Rarity}" Value="Legendary"><Setter Property="Opacity" Value="1"/></DataTrigger>
+  </Style.Triggers>
+</Style>
+<DataTemplate x:Key="ASLSPreviewSlot">
+  <Grid Height="54" IsHitTestVisible="False">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="58"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Border x:Name="ASLSPreviewItemIcon" Style="{StaticResource ASLSPreviewIconOpacityStyle}" Grid.Column="0" Width="46" Height="46" Background="{Binding Object.Icon}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+    <TextBlock Grid.Column="1" Text="{Binding Object.Name}" FontSize="{StaticResource ScaledSmallishFontSize}" HorizontalAlignment="Left" TextAlignment="Left" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0">
+      <TextBlock.Style><Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/>
+        <Style.Triggers>
+<DataTrigger Binding="{Binding Object.ItemType}" Value="Tool"><Setter Property="Foreground" Value="@@color:tools@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.IconName}" Value="Item_TOOL_GEN_Shovel_A"><Setter Property="Foreground" Value="@@color:tools@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.IconName}" Value="Item_TOOL_GEN_ThievesTools_A_Closed_A"><Setter Property="Foreground" Value="@@color:tools@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.IconName}" Value="Item_TOOL_GEN_Disam_Toolkit_A"><Setter Property="Foreground" Value="@@color:tools@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.IconName}" Value="Item_TOOL_GEN_DisguiseKit_A_Open"><Setter Property="Foreground" Value="@@color:tools@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.ItemType}" Value="Book"><Setter Property="Foreground" Value="@@color:books@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.CampSupplies, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"><Setter Property="Foreground" Value="@@color:supplies@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.AlchemyCombinationType}" Value="IngredientsToExtract"><Setter Property="Foreground" Value="@@color:alchemy@@"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.AlchemyCombinationType}" Value="ExtractToSolution"><Setter Property="Foreground" Value="@@color:alchemy@@"/></DataTrigger>
+@@junk:preview@@
+<DataTrigger Binding="{Binding Object.IsContainer, FallbackValue=True}" Value="True"><Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.IsEquipment, FallbackValue=True}" Value="True"><Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.IsStoryItem, FallbackValue=True}" Value="True"><Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/></DataTrigger>
+
+          <DataTrigger Binding="{Binding Object.Rarity}" Value="Uncommon"><Setter Property="Foreground" Value="{StaticResource ItemRarityColour.Uncommon}"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.Rarity}" Value="Rare"><Setter Property="Foreground" Value="{StaticResource ItemRarityColour.Rare}"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.Rarity}" Value="VeryRare"><Setter Property="Foreground" Value="{StaticResource ItemRarityColour.VeryRare}"/></DataTrigger>
+<DataTrigger Binding="{Binding Object.Rarity}" Value="Legendary"><Setter Property="Foreground" Value="{StaticResource ItemRarityColour.Legendary}"/></DataTrigger>
+          <DataTrigger Binding="{Binding Object.IsStoryItem}" Value="True"><Setter Property="Foreground" Value="{StaticResource LS_storyColor}"/></DataTrigger>
+        </Style.Triggers>
+      </Style></TextBlock.Style>
+    </TextBlock>
+    <TextBlock Grid.Column="2" Opacity="{Binding Opacity, ElementName=ASLSPreviewItemIcon}" Text="{Binding Object.Count, FallbackValue=1, StringFormat='{}×{0}'}" Visibility="{Binding Object.Count, FallbackValue=1, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}" FontSize="{StaticResource ScaledSmallFontSize}" Foreground="{StaticResource TooltipColor.Secondary}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+  </Grid>
+</DataTemplate>

@@ -1,0 +1,1 @@
+  <DataTrigger Binding="{Binding Object.IconName}" Value="@@icon@@"><Setter Property="Opacity" Value="0.50"/></DataTrigger>

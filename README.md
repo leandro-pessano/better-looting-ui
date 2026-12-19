@@ -1,0 +1,64 @@
+# Better Looting UI
+
+*Spend more time exploring and less time opening empty barrels.*
+
+Better Looting UI marks empty containers in Baldur's Gate 3 before you open them, even if you've never checked them. If a barrel or crate doesn't show up when you highlight nearby objects, you can still target it directly.
+
+| Both editions | Plus |
+| --- | --- |
+| ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
+
+**Install only one edition.** Both support mouse and keyboard as well as controller. Neither requires ImprovedUI or Script Extender.
+
+- **Lite** shows the empty indicator on hover, in the controller's interaction prompt and in Active Search. It keeps the game's standard world labels.
+- **Plus** includes Lite and adds loot previews, inventory icons and world labels colored by item category. In Active Search, select a container to see its contents beside the results.
+
+**What counts as empty?** A crate with just a tin plate and a cooking pot also shows `(Empty)`. The [junk filter](src/junk.json) uses 173 item icon IDs. It only changes the label. You can still open the crate and take both items.
+
+<details>
+<summary>More screenshots</summary>
+
+| Mouse hover | Active Search (Plus) |
+| --- | --- |
+| ![Empty barrel on hover](docs/screenshots/02-mouse-empty.png) | ![Shovel beside Search Results](docs/screenshots/04-active-search.png) |
+| **Junk filter (Plus preview)** | **World labels (Plus)** |
+| ![A plate and pot count as junk](docs/screenshots/05-junk-filter.png) | ![Highlighted books and notes](docs/screenshots/06-world-tooltips.png) |
+
+</details>
+
+## Default controls
+
+| Action | Mouse and keyboard | Xbox controller |
+| --- | --- | --- |
+| Check a container | Hover over it | Target it |
+| Highlight items and preview nearby loot (Plus) | Hold Left Alt | Hold R3 |
+| Open Active Search | — | Hold A |
+
+## Install on Windows
+
+1. Download one `.pak` from [Releases](https://github.com/leandro-pessano/better-looting-ui/releases).
+2. Close the game and remove the other edition or any old ActiveSearchLootStatus build.
+3. Copy the file to `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\Mods`.
+4. Launch the game and enable the mod under **Mod Manager > Installed**.
+
+Other HUD or tooltip mods may conflict.
+
+## Build both editions
+
+Use Node.js 22 and your own copy of `Game.pak`. Adjust the path to your installation.
+
+```sh
+node build.js "D:\SteamLibrary\steamapps\common\Baldurs Gate 3\Data\Game.pak" --verify
+```
+
+The build writes both packages to `dist/` and checks their release hashes. Omit `--verify` when developing changes.
+
+## Credits and license
+
+By **The SquallRock** ([@leandro-pessano](https://github.com/leandro-pessano)).
+
+[Enhanced World Tooltips](https://www.nexusmods.com/baldursgate3/mods/2037) inspired the previews. [Preemptively Label Containers](https://www.nexusmods.com/baldursgate3/mods/6313) inspired the empty indicator and informed the owlbear plush filter entry. [ImprovedUI](https://www.nexusmods.com/baldursgate3/mods/366) served as a compatibility reference.
+
+Copyright (c) 2026 The SquallRock. Original code is licensed under the [GNU GPL version 3 only](LICENSE) (GPL-3.0-only), without warranty. This grant excludes third-party material, including game-derived interface markup and resources owned by Larian Studios and its licensors. See the [BG3 Modding Terms](https://baldursgate3.game/mods/Larian_BG3_Modding_Terms.pdf).
+
+Unofficial fan project, unaffiliated with Larian Studios.

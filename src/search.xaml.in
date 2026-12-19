@@ -1,0 +1,40 @@
+@@game:search:0:1004@@            <DataTemplate.Resources>
+  @@indent:markers@@
+
+@@include:filter@@
+
+
+
+@@game:search:1042:2588@@                            <Canvas Width="0" Height="0" Opacity="0" IsHitTestVisible="False" Focusable="False">
+    <ItemsControl x:Name="ASLSRowAll" ItemsSource="{Binding LootInventory.Slots}" ItemTemplate="{StaticResource ASLSAllMarkerTemplate}" ItemContainerStyle="{StaticResource ASLSAllMarkerPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" Focusable="False" IsHitTestVisible="False"/>
+    
+<ItemsControl x:Name="ASLSRowUseful" ItemsSource="{Binding LootInventory.Slots}" ItemTemplate="{StaticResource ASLSAllMarkerTemplate}" ItemContainerStyle="{StaticResource ASLSUsefulMarkerPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" Focusable="False" IsHitTestVisible="False"/>
+  <TextBlock x:Name="ASLSRowUsefulCount" Text="{Binding ActualHeight, ElementName=ASLSRowUseful, FallbackValue=?}" Visibility="Visible"/>
+  <TextBlock x:Name="ASLSRowAllCount" Text="{Binding ActualHeight, ElementName=ASLSRowAll, FallbackValue=?}" Visibility="Visible"/>
+  </Canvas>
+@@game:search:3630:1576@@                                
+
+@@game:search:5238:1673@@                            </MultiDataTrigger.Conditions>
+                            @@game:search:7092:76@@
+                        </MultiDataTrigger>
+
+                        <MultiDataTrigger>
+  <MultiDataTrigger.Conditions>
+    <Condition Binding="{Binding IsContainer, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding HasLoot, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding LootInventory.Slots.Count, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/>
+    <Condition Binding="{Binding Text, ElementName=ASLSRowUsefulCount}" Value="0"/>
+  </MultiDataTrigger.Conditions>
+  <Setter TargetName="ContainerState" Property="Visibility" Value="Visible"/>
+</MultiDataTrigger>
+<MultiDataTrigger>
+  <MultiDataTrigger.Conditions>
+    <Condition Binding="{Binding IsContainer, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding HasLoot, FallbackValue=False}" Value="True"/>
+    <Condition Binding="{Binding LootInventory.Slots.Count, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/>
+    <Condition Binding="{Binding Text, ElementName=ASLSRowAllCount}" Value="0"/>
+  </MultiDataTrigger.Conditions>
+  <Setter TargetName="ContainerState" Property="Visibility" Value="Collapsed"/>
+</MultiDataTrigger>
+
+@@game:search:7217:1953@@            

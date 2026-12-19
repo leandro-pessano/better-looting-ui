@@ -1,0 +1,4 @@
+<ControlTemplate x:Key="ASLSMarkerItemsTemplate" TargetType="ItemsControl"><ItemsPresenter/></ControlTemplate>
+<ItemsPanelTemplate x:Key="ASLSMarkerItemsPanel"><StackPanel Orientation="Vertical"/></ItemsPanelTemplate>
+<DataTemplate x:Key="ASLSAllMarkerTemplate"><Border Width="1" Height="1"/></DataTemplate>
+<Style x:Key="ASLSAllMarkerPresenter" TargetType="ContentPresenter"><Setter Property="Visibility" Value="Visible"/><Setter Property="Margin" Value="0"/><Setter Property="MinHeight" Value="0"/><Setter Property="MinWidth" Value="0"/></Style>
