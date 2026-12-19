@@ -1,17 +1,22 @@
-# Better Looting UI
+<h1><img src="docs/artwork/logo.png" width="56" align="absmiddle" alt=""> Better Looting UI</h1>
 
 *Spend more time exploring and less time opening empty barrels.*
 
-Better Looting UI marks empty containers in Baldur's Gate 3 before you open them, even if you've never checked them. If a barrel or crate doesn't show up when you highlight nearby objects, you can still target it directly.
+<p align="center">
+  <img src="docs/artwork/lite.png" width="48%" alt="Better Looting UI Lite">
+  <img src="docs/artwork/plus.png" width="48%" alt="Better Looting UI Plus">
+</p>
 
-| Both editions | Plus |
-| --- | --- |
-| ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
+Better Looting UI marks empty containers in Baldur's Gate 3 before you open them, even if you've never checked them. If a barrel or crate doesn't show up when you highlight nearby objects, you can still target it directly.
 
 **Install only one edition.** Both support mouse and keyboard as well as controller. Neither requires ImprovedUI or Script Extender.
 
 - **Lite** shows the empty indicator on hover, in the controller's interaction prompt and in Active Search. It keeps the game's standard world labels.
 - **Plus** includes Lite and adds loot previews, inventory icons and world labels colored by item category. In Active Search, select a container to see its contents beside the results.
+
+| Both editions | Plus |
+| --- | --- |
+| ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
 
 **What counts as empty?** A crate with just a tin plate and a cooking pot also shows `(Empty)`. The [junk filter](src/junk.json) uses 173 item icon IDs. It only changes the label. You can still open the crate and take both items.
 
