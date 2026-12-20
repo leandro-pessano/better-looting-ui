@@ -16,10 +16,32 @@ This also works on crates and barrels that the game normally skips when highligh
 - **Lite** shows the **(Empty)** indicator on hover, in the controller's interaction prompt and in Active Search.
 - **Plus** includes all Lite features and adds loot previews, inventory icons and color-coded world labels.
 
-| Both editions | Plus |
-| --- | --- |
-| ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
-| ![Empty barrel on hover](docs/screenshots/02-mouse-empty.png) | ![Highlighted books and notes](docs/screenshots/06-world-tooltips.png) |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="50%">Both editions</th>
+      <th width="50%">Plus</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%">
+        <img src="docs/screenshots/01-controller-empty.png" width="100%" alt="Open (Empty) beside a wooden barrel">
+      </td>
+      <td width="50%">
+        <img src="docs/screenshots/03-controller-preview.png" width="100%" alt="A shovel shown inside a closed barrel">
+      </td>
+    </tr>
+    <tr>
+      <td width="50%">
+        <img src="docs/screenshots/02-mouse-empty.png" width="100%" alt="Empty barrel on hover">
+      </td>
+      <td width="50%">
+        <img src="docs/screenshots/06-world-tooltips.png" width="100%" alt="Highlighted books and notes">
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 **What counts as empty?**
 
