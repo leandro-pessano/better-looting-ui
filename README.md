@@ -16,7 +16,7 @@ Better Looting UI marks empty containers in Baldur's Gate 3 before you open them
 
 | Both editions | Plus |
 | --- | --- |
-| ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
+| ![Empty barrel on hover](docs/screenshots/02-mouse-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
 | ![Active Search](docs/screenshots/07-active-search-lite.png) | |
 
 **What counts as empty?** A crate with just a tin plate and a cooking pot also shows `(Empty)`. The [junk filter](src/junk.json) uses 173 item icon IDs. It only changes the label. You can still open the crate and take both items.
@@ -24,9 +24,9 @@ Better Looting UI marks empty containers in Baldur's Gate 3 before you open them
 <details>
 <summary>More screenshots</summary>
 
-| Mouse hover | Active Search (Plus) |
+| Active Search | Active Search (Plus) |
 | --- | --- |
-| ![Empty barrel on hover](docs/screenshots/02-mouse-empty.png) | ![Shovel beside Search Results](docs/screenshots/04-active-search.png) |
+| ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![Shovel beside Search Results](docs/screenshots/04-active-search.png) |
 | **Junk filter (Plus preview)** | **World labels (Plus)** |
 | ![A plate and pot count as junk](docs/screenshots/05-junk-filter.png) | ![Highlighted books and notes](docs/screenshots/06-world-tooltips.png) |
 
