@@ -149,6 +149,16 @@ node build.js "D:\SteamLibrary\steamapps\common\Baldurs Gate 3\Data\Game.pak" --
 
 The build writes both packages to `dist/` and checks their release hashes. Omit `--verify` when developing changes.
 
+## Support the author
+
+Enjoying Better Looting UI? If you'd like to support my work, feel free to buy me a coffee.
+
+<a href="https://ko-fi.com/thesquallrock">
+  <img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy me a coffee" width="180">
+</a>
+
+*Always appreciated, never expected.*
+
 ## Credits and license
 
 Created by **The SquallRock** ([@leandro-pessano](https://github.com/leandro-pessano)).
