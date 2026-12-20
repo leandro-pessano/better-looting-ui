@@ -21,7 +21,13 @@ This also works on crates and barrels that the game normally skips when highligh
 | ![Open (Empty) beside a wooden barrel](docs/screenshots/01-controller-empty.png) | ![A shovel shown inside a closed barrel](docs/screenshots/03-controller-preview.png) |
 | ![Empty barrel on hover](docs/screenshots/02-mouse-empty.png) | ![Highlighted books and notes](docs/screenshots/06-world-tooltips.png) |
 
-**What counts as empty?** A crate with just a tin plate and a cooking pot also shows `(Empty)`. The [junk filter](src/junk.json) uses 173 item icon IDs. It only changes the label. You can still open the crate and take both items.
+**What counts as empty?**
+
+A crate containing only filtered clutter, such as a tin plate and a cooking pot, also counts as empty.
+
+The [junk filter](src/junk.json) uses 173 item icon IDs to identify selected clutter. **Plus still displays these items in the loot preview.**
+
+**Nothing is removed or changed in the loot itself.** You can still open the container and take everything.
 
 <details>
 <summary>More screenshots</summary>
