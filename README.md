@@ -1,49 +1,95 @@
+
 <h1><img src="docs/artwork/logo.png" width="56" align="absmiddle" alt=""> Better Looting UI</h1>
 
 *Spend more time exploring and less time opening empty barrels.*
 
 <p align="center">
-  <img src="docs/artwork/lite.png" width="48%" alt="Better Looting UI Lite">
-  <img src="docs/artwork/plus.png" width="48%" alt="Better Looting UI Plus">
+  <a href="https://mod.io/g/baldursgate3/m/better-looting-ui-lite-empty-containers"><img src="docs/artwork/lite.png" width="48%" alt="Better Looting UI Lite on mod.io"></a>
+  <a href="https://mod.io/g/baldursgate3/m/better-looting-ui-plus-loot-preview-tooltips"><img src="docs/artwork/plus.png" width="48%" alt="Better Looting UI Plus on mod.io"></a>
 </p>
 
-Better Looting UI helps you identify empty containers and preview loot before opening them in Baldur's Gate 3.
+Better Looting UI marks empty containers in Baldur's Gate 3 before you open them. With Plus, you can also preview what's inside.
 
-This also works on crates and barrels that the game normally skips when highlighting nearby objects.
+Both editions work on crates and barrels that the game normally skips when highlighting nearby objects. Just target them directly.
 
-**Install only one edition.** Both support mouse and keyboard as well as a controller. Neither requires ImprovedUI or Script Extender.
+**Install only one edition.** [Compare editions](#two-editions-one-better-looting-experience) · [Install on Windows](#install-on-windows) · [GitHub Releases](https://github.com/leandro-pessano/better-looting-ui/releases)
 
-- **Lite** shows the **(Empty)** indicator on hover, in the controller's interaction prompt and in Active Search.
-- **Plus** includes all Lite features and adds loot previews, inventory icons and color-coded world labels.
+## Better Looting UI Lite
+
+*Tired of opening empty barrels? Find out whether a container is empty before you open it.*
+
+Lite shows the **(Empty)** indicator on hover, in the controller's interaction prompt and in Active Search.
+
+### Features
+
+- **Mouse & keyboard** — Identify empty containers simply by hovering over them.
+- **Controller** — See whether a container is empty directly in the interaction prompt.
+- **Active Search** — Hold A on an Xbox controller to check several containers at once.
+- **Junk filtering** — Identify containers holding only selected clutter.
+- **Vanilla-friendly** — Lite preserves the original world labels.
 
 <table width="100%">
   <thead>
     <tr>
-      <th width="50%">Both editions</th>
-      <th width="50%">Plus</th>
+      <th width="50%">Controller</th>
+      <th width="50%">Mouse &amp; keyboard</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="50%">
-        <img src="docs/screenshots/01-controller-empty.png" width="100%" alt="Open (Empty) beside a wooden barrel">
-      </td>
-      <td width="50%">
-        <img src="docs/screenshots/03-controller-preview.png" width="100%" alt="A shovel shown inside a closed barrel">
-      </td>
-    </tr>
-    <tr>
-      <td width="50%">
-        <img src="docs/screenshots/02-mouse-empty.png" width="100%" alt="Empty barrel on hover">
-      </td>
-      <td width="50%">
-        <img src="docs/screenshots/06-world-tooltips.png" width="100%" alt="Highlighted books and notes">
-      </td>
+      <td width="50%"><img src="docs/screenshots/01-controller-empty.png" width="100%" alt="Open (Empty) beside a wooden barrel"></td>
+      <td width="50%"><img src="docs/screenshots/02-mouse-empty.png" width="100%" alt="A wooden barrel marked (Empty) on mouse hover"></td>
     </tr>
   </tbody>
 </table>
 
-**What counts as empty?**
+<details>
+<summary>See empty containers in Active Search</summary>
+
+![Active Search results with two containers marked (Empty)](docs/screenshots/07-active-search-lite.png)
+
+</details>
+
+[Get Better Looting UI Lite on mod.io →](https://mod.io/g/baldursgate3/m/better-looting-ui-lite-empty-containers)
+
+## Better Looting UI Plus
+
+*Is that barrel worth opening? Check what's inside before you stop to loot it.*
+
+Plus includes all Lite features and adds loot previews, inventory icons and color-coded world labels.
+
+### Additional features
+
+- **Loot previews** — Hold Left Alt or R3 to preview the contents of nearby containers.
+- **Active Search previews** — Select a container in Active Search to preview its contents beside the results.
+- **Enhanced tooltips** — Identify items at a glance with inventory icons and color-coded world labels.
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="50%">Loot preview</th>
+      <th width="50%">Active Search preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%"><img src="docs/screenshots/03-controller-preview.png" width="100%" alt="A shovel shown inside a closed barrel"></td>
+      <td width="50%"><img src="docs/screenshots/04-active-search.png" width="100%" alt="A shovel in the loot preview beside the Active Search results"></td>
+    </tr>
+    <tr>
+      <th width="50%">Junk filtering</th>
+      <th width="50%">Color-coded world labels</th>
+    </tr>
+    <tr>
+      <td width="50%"><img src="docs/screenshots/05-junk-filter.png" width="100%" alt="A tin plate and a cooking pot in the preview of a crate marked (Empty)"></td>
+      <td width="50%"><img src="docs/screenshots/06-world-tooltips.png" width="100%" alt="Highlighted books and notes with icons and color-coded labels"></td>
+    </tr>
+  </tbody>
+</table>
+
+[Get Better Looting UI Plus on mod.io →](https://mod.io/g/baldursgate3/m/better-looting-ui-plus-loot-preview-tooltips)
+
+## What counts as empty?
 
 A crate containing only filtered clutter, such as a tin plate and a cooking pot, also counts as empty.
 
@@ -51,35 +97,32 @@ The [junk filter](src/junk.json) uses 173 item icon IDs to identify selected clu
 
 **Nothing is removed or changed in the loot itself.** You can still open the container and take everything.
 
-<details>
-<summary>More screenshots</summary>
+## Two editions. One better looting experience.
 
-| Active Search | Active Search (Plus) |
-| --- | --- |
-| ![Active Search](docs/screenshots/07-active-search-lite.png) | ![Shovel beside Search Results](docs/screenshots/04-active-search.png) |
-| **Junk filter (Plus preview)** | **World labels (Plus)** |
-| ![A plate and pot count as junk](docs/screenshots/05-junk-filter.png) | ![Highlighted books and notes](docs/screenshots/06-world-tooltips.png) |
+| Feature | [Lite](https://mod.io/g/baldursgate3/m/better-looting-ui-lite-empty-containers) | [Plus](https://mod.io/g/baldursgate3/m/better-looting-ui-plus-loot-preview-tooltips) |
+| --- | :---: | :---: |
+| Empty container detection | ✓ | ✓ |
+| Junk filtering | ✓ | ✓ |
+| Mouse & controller support | ✓ | ✓ |
+| Active Search empty indicators | ✓ | ✓ |
+| Loot previews | — | ✓ |
+| Active Search loot previews | — | ✓ |
+| Item icons | — | ✓ |
+| Color-coded world labels | — | ✓ |
 
-</details>
+**Install only one edition.**
 
-## Features
+Prefer a simpler experience that keeps the original world labels? [**Check out Better Looting UI Lite →**](https://mod.io/g/baldursgate3/m/better-looting-ui-lite-empty-containers)
 
-### Both editions
+Want loot previews, item icons and color-coded world labels? [**Check out Better Looting UI Plus →**](https://mod.io/g/baldursgate3/m/better-looting-ui-plus-loot-preview-tooltips)
 
-- **Mouse & keyboard:** identify empty containers simply by hovering over them.
-- **Controller:** see whether a container is empty directly in the interaction prompt.
-- **Active Search:** hold A on an Xbox controller to check several containers at once.
-- **Junk filtering:** identify containers holding only selected clutter.
+## Compatibility
 
-### Lite
+- No ImprovedUI required.
+- No Script Extender required.
+- Supports both mouse & keyboard and controllers.
 
-- **Vanilla-friendly:** preserves the original world labels.
-
-### Plus
-
-- **Loot previews:** hold Left Alt or R3 to preview the contents of nearby containers.
-- **Active Search previews:** select a container in Active Search to preview its contents beside the results.
-- **Enhanced tooltips:** identify items at a glance with inventory icons and color-coded world labels.
+Other mods that replace the same HUD or tooltips may conflict.
 
 ## Default controls
 
@@ -96,8 +139,6 @@ The [junk filter](src/junk.json) uses 173 item icon IDs to identify selected clu
 3. Copy the file to `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\Mods`.
 4. Launch the game and enable the mod under **Mod Manager > Installed**.
 
-Other HUD or tooltip mods may conflict.
-
 ## Build both editions
 
 Use Node.js 22 and your own copy of `Game.pak`. Adjust the path to your installation.
@@ -110,10 +151,14 @@ The build writes both packages to `dist/` and checks their release hashes. Omit 
 
 ## Credits and license
 
-By **The SquallRock** ([@leandro-pessano](https://github.com/leandro-pessano)).
+Created by **The SquallRock** ([@leandro-pessano](https://github.com/leandro-pessano)).
 
-[Enhanced World Tooltips](https://www.nexusmods.com/baldursgate3/mods/2037) inspired the previews. [Preemptively Label Containers](https://www.nexusmods.com/baldursgate3/mods/6313) inspired the empty indicator and informed the owlbear plush filter entry. [ImprovedUI](https://www.nexusmods.com/baldursgate3/mods/366) served as a compatibility reference.
+- [Enhanced World Tooltips](https://www.nexusmods.com/baldursgate3/mods/2037) inspired the previews.
+- [Preemptively Label Containers](https://www.nexusmods.com/baldursgate3/mods/6313) inspired the empty indicator and informed the owlbear plush filter entry.
+- [ImprovedUI](https://www.nexusmods.com/baldursgate3/mods/366) served as a compatibility reference.
 
-Copyright (c) 2026 The SquallRock. Original code is licensed under the [GNU GPL version 3 only](LICENSE) (GPL-3.0-only), without warranty. This grant excludes third-party material, including game-derived interface markup and resources owned by Larian Studios and its licensors. See the [BG3 Modding Terms](https://baldursgate3.game/mods/Larian_BG3_Modding_Terms.pdf).
+Copyright © 2026 The SquallRock. Original code is licensed under the [GNU GPL version 3 only](LICENSE) (GPL-3.0-only), without warranty.
 
-Unofficial fan project, unaffiliated with Larian Studios.
+This grant excludes third-party material, including game-derived interface markup and resources owned by Larian Studios and its licensors. See the [BG3 Modding Terms](https://baldursgate3.game/mods/Larian_BG3_Modding_Terms.pdf).
+
+*Unofficial fan project, unaffiliated with Larian Studios.*
