@@ -32,6 +32,25 @@ Better Looting UI marks empty containers in Baldur's Gate 3 before you open them
 
 </details>
 
+## Features
+
+### Both editions
+
+- **Mouse & keyboard:** identify empty containers simply by hovering over them.
+- **Controller:** see whether a container is empty directly in the interaction prompt.
+- **Active Search:** hold A on an Xbox controller to check several containers at once.
+- **Junk filtering:** identify containers holding only selected clutter.
+
+### Lite
+
+- **Vanilla-friendly:** preserves the original world labels.
+
+### Plus
+
+- **Loot previews:** hold Left Alt or R3 to preview the contents of nearby containers.
+- **Active Search previews:** select a container in Active Search to preview its contents beside the results.
+- **Enhanced tooltips:** identify items at a glance with inventory icons and color-coded world labels.
+
 ## Default controls
 
 | Action | Mouse and keyboard | Xbox controller |
