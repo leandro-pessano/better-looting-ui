@@ -161,4 +161,4 @@ Copyright © 2026 The SquallRock. Original code is licensed under the [GNU GPL v
 
 This grant excludes third-party material, including game-derived interface markup and resources owned by Larian Studios and its licensors. See the [BG3 Modding Terms](https://baldursgate3.game/mods/Larian_BG3_Modding_Terms.pdf).
 
-*Unofficial fan project, unaffiliated with Larian Studios.*
+*Better Looting UI is unofficial Fan Content permitted under the Fan Content Policy. Neither Larian Studios nor Wizards of the Coast sponsors or endorses this project. Some materials belong to Wizards of the Coast. © Wizards of the Coast LLC.*
