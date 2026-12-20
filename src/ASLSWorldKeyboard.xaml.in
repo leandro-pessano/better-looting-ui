@@ -1,5 +1,4 @@
-@@include:world@@ </Canvas><StackPanel x:Name="ASLSMousePreviewAnchor" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="64,68,0,0" IsHitTestVisible="False" Focusable="False">
-   <StackPanel.RenderTransform><TranslateTransform X="{Binding CurrentPlayer.UIData.Cursor.Position.X}" Y="{Binding CurrentPlayer.UIData.Cursor.Position.Y}"/></StackPanel.RenderTransform>
+@@include:world@@ </Canvas><Canvas IsHitTestVisible="False" Focusable="False"><StackPanel x:Name="ASLSMousePreviewAnchor" Canvas.Left="{Binding DataContext.CurrentPlayer.UIData.Cursor.Position.X, ElementName=WorldTooltips}" Canvas.Top="{Binding DataContext.CurrentPlayer.UIData.Cursor.Position.Y, ElementName=WorldTooltips}" Margin="64,68,0,0" IsHitTestVisible="False" Focusable="False">
    <b:Interaction.Behaviors><ls:KeepInsideParentBehavior Parent="{Binding ElementName=Root}"/></b:Interaction.Behaviors>
    <Border x:Name="ASLSHeldPreviewCard" DataContext="{Binding CurrentPlayer.CurrentTarget}" Width="620" HorizontalAlignment="Left" Focusable="False" IsHitTestVisible="False">
    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsContainer, FallbackValue=False}" Value="True"/><Condition Binding="{Binding HasLoot, FallbackValue=False}" Value="True"/><Condition Binding="{Binding Text, ElementName=ASLSHeldFlag}" Value="1"/><Condition Binding="{Binding ActualHeight, ElementName=ASLSHighlightedMatch, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="False"/><Condition Binding="{Binding DataContext.CurrentPlayer.UIData.ActiveTask.PreviewType, ElementName=WorldTooltips}" Value="ItemUse"/><Condition Binding="{Binding LootInventory.Slots.Count, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger>
@@ -31,5 +30,5 @@
      </TextBlock>
    </StackPanel></StackPanel></ls:LSNineSliceImage>
  </Border>
-   </StackPanel></Grid>
+   </StackPanel></Canvas></Grid>
 @@game:world:7889:3111@@

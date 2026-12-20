@@ -72,8 +72,7 @@ function render(name, parents = []) {
 function metadata(edition, folder) {
   const plus = edition === 'Plus';
   const fields = {
-    Name: 'Better Looting UI ' + edition + ' - Empty Containers' +
-      (plus ? ', Loot Preview & Tooltips' : ''),
+    Name: 'Better Looting UI ' + edition + (plus ? ' - Loot Preview and Tooltips' : ' - Empty Containers'),
     Description: 'See which containers are empty or hold only filtered junk before opening them. ' +
       (plus ? 'Preview loot and see color-coded labels with icons. ' : 'Keeps standard world labels. ') +
       'Use Lite or Plus, never both.',
