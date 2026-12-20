@@ -7,12 +7,14 @@
   <img src="docs/artwork/plus.png" width="48%" alt="Better Looting UI Plus">
 </p>
 
-Better Looting UI marks empty containers in Baldur's Gate 3 before you open them, even if you've never checked them. If a barrel or crate doesn't show up when you highlight nearby objects, you can still target it directly.
+Better Looting UI helps you identify empty containers and preview loot before opening them in Baldur's Gate 3.
 
-**Install only one edition.** Both support mouse and keyboard as well as controller. Neither requires ImprovedUI or Script Extender.
+This also works on crates and barrels that the game normally skips when highlighting nearby objects.
 
-- **Lite** shows the empty indicator on hover, in the controller's interaction prompt and in Active Search. It keeps the game's standard world labels.
-- **Plus** includes Lite and adds loot previews, inventory icons and world labels colored by item category. In Active Search, select a container to see its contents beside the results.
+**Install only one edition.** Both support mouse and keyboard as well as a controller. Neither requires ImprovedUI or Script Extender.
+
+- **Lite** shows the **(Empty)** indicator on hover, in the controller's interaction prompt and in Active Search.
+- **Plus** includes all Lite features and adds loot previews, inventory icons and color-coded world labels.
 
 | Both editions | Plus |
 | --- | --- |
