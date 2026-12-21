@@ -1,23 +1,31 @@
 @@include:search@@@@include:preview@@
 @@game:search:9182:4199@@                    <Grid x:Name="ASLSSearchHeading" Grid.Row="0"><TextBlock Text="{Binding Source='hd3ed8394g34a6g4e76g9a43gcaf52ddb2dd4',Converter={StaticResource TranslatedStringConverter}}" Style="{StaticResource PanelTitleStyle}" HorizontalAlignment="Center" Margin="0,0,0,100"/></Grid>
 
-@@game:search:13636:6802@@                <Canvas x:Name="ASLSSearchAnchor" Grid.Row="0" Width="0" Height="0" VerticalAlignment="Top" ClipToBounds="False" IsHitTestVisible="False" Focusable="False" Panel.ZIndex="1">
+@@game:search:13636:6802@@                <Canvas x:Name="ASLSSearchAnchor" Grid.Row="1" Width="0" Height="0" VerticalAlignment="Top" ClipToBounds="False" IsHitTestVisible="False" Focusable="False" Panel.ZIndex="1">
    <Canvas.Style><Style TargetType="Canvas"><Setter Property="HorizontalAlignment" Value="Right"/><Style.Triggers><DataTrigger Binding="{Binding Layout}" Value="Right"><Setter Property="HorizontalAlignment" Value="Left"/></DataTrigger></Style.Triggers></Style></Canvas.Style>
    <Grid Width="650" IsHitTestVisible="False">
      <Grid.Style><Style TargetType="Grid">
-       <Setter Property="Canvas.Left" Value="26"/>
-       <Setter Property="Canvas.Top" Value="0"/>
+       <Setter Property="Canvas.Left" Value="840"/>
+       <Setter Property="Canvas.Top" Value="60"/>
        <Style.Triggers>
-         <DataTrigger Binding="{Binding Layout}" Value="Right"><Setter Property="Canvas.Left" Value="-676"/></DataTrigger>
+         <DataTrigger Binding="{Binding Layout}" Value="Right"><Setter Property="Canvas.Left" Value="-1490"/></DataTrigger>
+         <DataTrigger Binding="{Binding ShowUIElementTooltip, ElementName=ActiveSearch}" Value="False"><Setter Property="Canvas.Left" Value="26"/><Setter Property="Canvas.Top" Value="0"/></DataTrigger>
+         <MultiDataTrigger><MultiDataTrigger.Conditions>
+           <Condition Binding="{Binding ShowUIElementTooltip, ElementName=ActiveSearch}" Value="False"/>
+           <Condition Binding="{Binding Layout}" Value="Right"/>
+         </MultiDataTrigger.Conditions><Setter Property="Canvas.Left" Value="-676"/></MultiDataTrigger>
          
        </Style.Triggers>
      </Style></Grid.Style>
      <Border x:Name="ASLSSearchPreviewCard" DataContext="{Binding FocusedElement.DataContext, ElementName=ActiveSearch}" HorizontalAlignment="Stretch" VerticalAlignment="Top" Width="650" Focusable="False" IsHitTestVisible="False">
-   <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsContainer, FallbackValue=False}" Value="True"/><Condition Binding="{Binding HasLoot, FallbackValue=False}" Value="True"/><Condition Binding="{Binding LootInventory.Slots.Count, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger>
+   <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
 <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsContainer, FallbackValue=False}" Value="True"/><Condition Binding="{Binding HasLoot, FallbackValue=False}" Value="True"/><Condition Binding="{Binding InventoriesSlots.Count, ElementName=ASLSSearchPreviewMerger, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger></Style.Triggers></Style></Border.Style>
    
    <b:Interaction.Behaviors><ls:InventoriesMergerBehavior x:Name="ASLSSearchPreviewMerger" Inventories="{Binding Inventories}"/></b:Interaction.Behaviors>
-   <ls:LSNineSliceImage Style="{StaticResource WorldTooltip9Slice}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Padding="18,12" IsHitTestVisible="False"><StackPanel Margin="16,10"><StackPanel>
+   <ls:LSNineSliceImage Style="{StaticResource WorldTooltip9Slice}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Padding="18,12" IsHitTestVisible="False"><StackPanel Margin="16,10"><DockPanel x:Name="ASLSSearchContainerHeading" HorizontalAlignment="Center" LastChildFill="True" Margin="0,0,0,7" IsHitTestVisible="False">
+  <Border DockPanel.Dock="Left" Width="42" Height="42" Margin="0,0,8,0" VerticalAlignment="Center" Background="{Binding Icon}" Visibility="{Binding Icon, Converter={StaticResource NullToCollapsedConverter}}"/>
+  <TextBlock ls:TextBlockFormatter.SourceText="{Binding Name}" FontSize="{StaticResource ScaledMediumFontSize}" Foreground="{StaticResource TooltipColor.Title}" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="520"/>
+</DockPanel><StackPanel>
      <StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding LootInventory.Slots.Count, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger></Style.Triggers></Style></StackPanel.Style>
      <ItemsControl ItemsSource="{Binding LootInventory.Slots}" ItemTemplate="{StaticResource ASLSPreviewSlot}" ItemContainerStyle="{StaticResource ASLSPreviewSlotPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" MaxHeight="378" ClipToBounds="True" Focusable="False" IsHitTestVisible="False"/>
      <TextBlock Text="{Binding LootInventory.Slots.Count, Converter={StaticResource AddConverter}, ConverterParameter=-7, StringFormat='{}+{0}'}" FontSize="{StaticResource ScaledSmallFontSize}" Foreground="{StaticResource TooltipColor.Secondary}" HorizontalAlignment="Right" Margin="0,4,4,0">
@@ -38,12 +46,5 @@
    </Grid>
  </Canvas></Grid>
                 
-@@game:search:20463:2595@@            
-<MultiDataTrigger>
- <MultiDataTrigger.Conditions>
-   <Condition Binding="{Binding Visibility, ElementName=ASLSSearchPreviewCard}" Value="Visible"/>
-   <Condition Value="True"><Condition.Binding><MultiBinding Converter="{StaticResource GreaterOrEqualThanMultiConverter}"><Binding Path="ActualHeight" ElementName="ASLSSearchPreviewCard" FallbackValue="0" Converter="{StaticResource AddConverter}" ConverterParameter="32"/><Binding Path="ActualHeight" ElementName="ASLSSearchHeading" FallbackValue="0"/></MultiBinding></Condition.Binding></Condition>
- </MultiDataTrigger.Conditions>
- <Setter TargetName="TooltipHolder" Property="RenderTransform"><Setter.Value><TranslateTransform><TranslateTransform.Y><MultiBinding Converter="{StaticResource SubtractionMultipleConverter}"><Binding Path="ActualHeight" ElementName="ASLSSearchPreviewCard" FallbackValue="0" Converter="{StaticResource AddConverter}" ConverterParameter="32"/><Binding Path="ActualHeight" ElementName="ASLSSearchHeading" FallbackValue="0"/></MultiBinding></TranslateTransform.Y></TranslateTransform></Setter.Value></Setter>
-</MultiDataTrigger>
+@@game:search:20463:2595@@
 @@game:search:23070:1034@@

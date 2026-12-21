@@ -60,8 +60,8 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
 
 ### Additional features
 
-- **Loot previews** — Hold Left Alt or R3 to preview the contents of nearby containers.
-- **Active Search previews** — Select a container in Active Search to preview its contents beside the results.
+- **Loot previews** — Hold Left Alt or R3 to preview the contents of nearby containers. Locked containers show no preview until you unlock them.
+- **Active Search previews** — Select a container to see its name, icon and contents beside the game's tooltip. If you turn tooltips off, the preview moves next to the search results.
 - **Enhanced tooltips** — Identify items at a glance with inventory icons and color-coded world labels.
 
 <table width="100%">
