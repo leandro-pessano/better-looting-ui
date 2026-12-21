@@ -1,5 +1,8 @@
 {
-  "version": "1.1.0.0",
+  "versions": {
+    "Lite": "1.0.0.50",
+    "Plus": "1.1.0.0"
+  },
   "author": "The SquallRock",
   "editions": {
     "Lite": "f3b329c6-2139-4c70-961c-73ead65b7853",

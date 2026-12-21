@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const { extract, xmlTree } = require('./tools/read');
 const { pack } = require('./tools/pack');
-const { version, editions, author } = require('./project.json');
+const { versions, editions, author } = require('./project.json');
 const refs = require('./src/game.json');
 const colors = require('./src/colors.json');
 const junk = require('./src/junk.json');
@@ -76,7 +76,7 @@ function metadata(edition, folder) {
     Description: 'See which containers are empty or hold only filtered junk before opening them. ' +
       (plus ? 'Preview loot and see color-coded labels with icons. ' : 'Keeps standard world labels. ') +
       'Use Lite or Plus, never both.',
-    Author: author, UUID: editions[edition], Folder: folder, Version64: encodeVersion(version)
+    Author: author, UUID: editions[edition], Folder: folder, Version64: encodeVersion(versions[edition])
   };
   return read('meta.lsx.in').replace(/@@(\w+)@@/g, (_, key) =>
     fields[key].replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;'));
@@ -117,14 +117,18 @@ function build(edition) {
   const check = extract(target, entries.map(e => e.name));
   for (const [file, xml] of files) assert.equal(check.get(prefix + file)?.xml, xml, file);
   const digest = hash(fs.readFileSync(target));
-  console.log(edition, version, digest);
+  console.log(edition, versions[edition], digest);
   return digest;
 }
 
 fs.mkdirSync(output, { recursive: true });
 const built = Object.fromEntries(Object.keys(editions).map(key => [key, build(key)]));
 if (process.argv.includes('--verify')) {
-  assert.deepEqual(built, require('./tests/' + version + '.json'));
+  for (const [edition, digest] of Object.entries(built)) {
+    const version = versions[edition];
+    const expected = require('./tests/' + version + '.json')[edition];
+    assert.equal(digest, expected, edition + ' ' + version + ' package hash mismatch');
+  }
   console.log('Both archives match the reference builds.');
 }
 

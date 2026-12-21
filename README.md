@@ -14,6 +14,11 @@ Both editions work on crates and barrels that the game normally skips when highl
 
 **Install only one edition.** [Compare editions](#two-editions-one-better-looting-experience) · [Install on Windows](#install-on-windows) · [GitHub Releases](https://github.com/leandro-pessano/better-looting-ui/releases)
 
+<p align="center">
+  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.0.0.50/BetterLootingUILite_f3b329c6-2139-4c70-961c-73ead65b7853.pak"><strong>Download Lite 1.0.0.50 (.pak)</strong></a> &nbsp; | &nbsp;
+  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.0/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.1.0.0 (.pak)</strong></a>
+</p>
+
 ## Better Looting UI Lite
 
 *Tired of opening empty barrels? Find out whether a container is empty before you open it.*
@@ -147,7 +152,7 @@ Use Node.js 22 and your own copy of `Game.pak`. Adjust the path to your installa
 node build.js "D:\SteamLibrary\steamapps\common\Baldurs Gate 3\Data\Game.pak" --verify
 ```
 
-The build writes both packages to `dist/` and checks their release hashes. Omit `--verify` when developing changes.
+Lite and Plus are versioned independently in `project.json`. The build writes both packages to `dist/` and checks each package against its own version in `tests/`. Omit `--verify` when developing changes.
 
 ## Support the author
 
