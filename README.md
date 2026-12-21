@@ -16,7 +16,7 @@ Both editions work on crates and barrels that the game normally skips when highl
 
 <p align="center">
   <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.0.0.50/BetterLootingUILite_f3b329c6-2139-4c70-961c-73ead65b7853.pak"><strong>Download Lite 1.0.0.50 (.pak)</strong></a> &nbsp; | &nbsp;
-  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.0/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.1.0.0 (.pak)</strong></a>
+  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.1/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.1.0.1 (.pak)</strong></a>
 </p>
 
 ## Better Looting UI Lite
