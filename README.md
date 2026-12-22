@@ -130,14 +130,6 @@ Want loot previews, item icons and color-coded world labels? [**Check out Better
 
 Other mods that replace the same HUD or tooltips may conflict.
 
-## Default controls
-
-| Action | Mouse and keyboard | Xbox controller |
-| --- | --- | --- |
-| Check a container | Hover over it | Target it |
-| Highlight items and preview nearby loot (Plus) | Hold Left Alt | Hold R3 |
-| Open Active Search | — | Hold A |
-
 ## Install on Windows
 
 1. Download one `.pak` from [Releases](https://github.com/leandro-pessano/better-looting-ui/releases).
