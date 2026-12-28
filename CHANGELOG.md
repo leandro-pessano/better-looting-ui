@@ -1,8 +1,8 @@
 # Changelog
 
-## Pending GitHub release
+## 28 December 2026
 
-Install one edition at a time. These builds are pending publication on GitHub.
+Install one edition at a time.
 
 ### Lite 1.1.0.0
 

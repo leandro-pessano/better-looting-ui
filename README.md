@@ -15,11 +15,11 @@ Both editions work on crates and barrels that the game normally skips when highl
 **Install only one edition.** [Compare editions](#two-editions-one-better-looting-experience) · [Install on Windows](#install-on-windows) · [GitHub Releases](https://github.com/leandro-pessano/better-looting-ui/releases)
 
 <p align="center">
-  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.0.0.50/BetterLootingUILite_f3b329c6-2139-4c70-961c-73ead65b7853.pak"><strong>Download Lite 1.0.0.50 (.pak)</strong></a> &nbsp; | &nbsp;
-  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.1/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.1.0.1 (.pak)</strong></a>
+  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.0/BetterLootingUILite_f3b329c6-2139-4c70-961c-73ead65b7853.pak"><strong>Download Lite 1.1.0.0 (.pak)</strong></a> &nbsp; | &nbsp;
+  <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.2.0.1/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.2.0.1 (.pak)</strong></a>
 </p>
 
-> **Pending GitHub release** · [Lite 1.1.0.0 and Plus 1.2.0.1](CHANGELOG.md) expand the junk filter. Plus also shows the gold value of a container’s contents. The screenshots below include the new previews. The download links still point to the published versions.
+[What’s new in Lite 1.1.0.0 and Plus 1.2.0.1](CHANGELOG.md)
 
 ## Better Looting UI Lite
 
@@ -68,6 +68,7 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
 ### Additional features
 
 - **Loot previews** — Hold Left Alt or R3 to preview the contents of nearby containers.
+- **Total loot value** — Detailed previews and Active Search show the gold value of up to 24 stacks. Larger inventories show a dash.
 - **Locked containers** — Loot previews stay hidden until you unlock the container.
 - **Active Search previews** — Select a container to see its name, icon and contents beside the game's tooltip. If you turn tooltips off, the preview moves next to the search results.
 - **Enhanced tooltips** — Identify items at a glance with inventory icons and color-coded world labels.
@@ -109,7 +110,7 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
 
 A crate containing only filtered clutter, such as a tin plate and a cooking pot, also counts as empty.
 
-Both editions use the same [junk filter](src/core/junk.json). The upcoming GitHub builds cover 183 icon IDs, including rotten fish, mugs, shears and selected empty bottles. A crate with a healing potion among the clutter still counts as worth opening. **Plus still displays these items in the loot preview.**
+Both editions use the same [junk filter](src/core/junk.json). The current releases cover 183 icon IDs, including rotten fish, mugs, shears and selected empty bottles. A crate with a healing potion among the clutter still counts as worth opening. **Plus still displays these items in the loot preview.**
 
 **Nothing is removed or changed in the loot itself.** You can still open the container and take everything.
 
@@ -123,6 +124,7 @@ Both editions use the same [junk filter](src/core/junk.json). The upcoming GitHu
 | Active Search empty indicators | ✓ | ✓ |
 | Loot previews | — | ✓ |
 | Active Search loot previews | — | ✓ |
+| Total loot value in gold | — | ✓ |
 | Item icons | — | ✓ |
 | Color-coded world labels | — | ✓ |
 
