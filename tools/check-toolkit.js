@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-3.0-only
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const { extract } = require('./read');
+const { editions, versions } = require('../project.json');
+const [, , edition, project] = process.argv;
+assert(['Lite', 'Plus'].includes(edition) && project, 'Usage: node tools/check-toolkit.js Lite|Plus <project-folder>');
+const uuid = editions[edition];
+const folder = 'BetterLootingUI' + edition + '_' + uuid;
+const pak = path.resolve(__dirname, '../dist', edition, folder + '.pak');
+const expected = require('../tests/' + versions[edition] + '.json')[edition];
+assert.equal(createHash('sha256').update(fs.readFileSync(pak)).digest('hex'), expected, 'Rebuild with --verify');
+const meta = fs.readFileSync(path.join(project, 'meta.lsx'), 'utf8');
+assert(meta.includes(uuid), 'Wrong Toolkit project UUID for ' + edition);
+const root = path.join(project, 'GUI');
+const names = fs.readdirSync(root, { recursive: true }).filter(n => /\.xaml$/i.test(n));
+assert.equal(names.length, edition === 'Plus' ? 8 : 5, 'Unexpected number of XAML files');
+const keys = names.map(n => 'Mods/' + folder + '/GUI/' + n.split(path.sep).join('/'));
+const entries = extract(pak, keys);
+const mismatches = names.filter((n, i) => entries.get(keys[i])?.xml !== fs.readFileSync(path.join(root, n), 'utf8'));
+assert(!mismatches.length, 'Different XAML files: ' + mismatches.join(', '));
+console.log(edition, versions[edition], 'project UUID and all', names.length, 'XAML files match.');

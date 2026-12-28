@@ -18,6 +18,7 @@ const read = file => fs.readFileSync(path.join(__dirname, 'src', file), 'utf8');
 const packagePath = process.argv.slice(2).find(arg => !arg.startsWith('--')) || process.env.BG3_GAME_PAK ||
   path.resolve(__dirname, 'Game.pak');
 const output = path.join(__dirname, 'dist');
+const { stage, publish } = require('./tools/output');
 
 function encodeVersion(text) {
   const values = text.split('.').map(BigInt);
@@ -137,23 +138,23 @@ function build(edition) {
       assert(files.has('GUI/Pages/' + ref), ref);
   }
   const entries = [...files].map(([file, xml]) => ({ name: prefix + file, data: Buffer.from(xml) }));
-  const target = path.join(output, folder + '.pak');
+  const dir = stage(output, edition);
+  const target = path.join(dir, folder + '.pak');
   pack(entries, target, 30);
   const check = extract(target, entries.map(e => e.name));
   for (const [file, xml] of files) assert.equal(check.get(prefix + file)?.xml, xml, file);
   const digest = hash(fs.readFileSync(target));
   console.log(edition, versions[edition], digest);
-  return digest;
+  return { edition, dir, target, files, digest };
 }
 
 fs.mkdirSync(output, { recursive: true });
-const built = Object.fromEntries((liteOnly ? ['Lite'] : Object.keys(editions)).map(key => [key, build(key)]));
+const builds = (liteOnly ? ['Lite'] : ['Lite', 'Plus']).map(build);
 if (process.argv.includes('--verify')) {
-  for (const [edition, digest] of Object.entries(built)) {
+  for (const { edition, digest } of builds) {
     const version = versions[edition];
     const expected = require('./tests/' + version + '.json')[edition];
     assert.equal(digest, expected, edition + ' ' + version + ' package hash mismatch');
   }
-  console.log('Selected archives match their reference builds.');
 }
-
+publish(output, builds);
