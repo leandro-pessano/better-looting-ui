@@ -68,7 +68,7 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
 ### Additional features
 
 - **Loot previews** — Hold Left Alt or R3 to preview the contents of nearby containers.
-- **Total loot value** — Detailed previews and Active Search show the gold value of up to 24 stacks. Larger inventories show a dash.
+- **Total loot value** — See the total gold value of a container’s contents in the loot preview and Active Search.
 - **Locked containers** — Loot previews stay hidden until you unlock the container.
 - **Active Search previews** — Select a container to see its name, icon and contents beside the game's tooltip. If you turn tooltips off, the preview moves next to the search results.
 - **Enhanced tooltips** — Identify items at a glance with inventory icons and color-coded world labels.
