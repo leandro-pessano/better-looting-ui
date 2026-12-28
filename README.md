@@ -19,6 +19,8 @@ Both editions work on crates and barrels that the game normally skips when highl
   <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.1/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.1.0.1 (.pak)</strong></a>
 </p>
 
+> **In testing** · [Lite 1.0.0.56 and Plus 1.1.0.14](CHANGELOG.md) expand the junk filter. Plus also shows the gold value of a container’s contents. The downloads above and screenshots below are for the published versions.
+
 ## Better Looting UI Lite
 
 *Tired of opening empty barrels? Find out whether a container is empty before you open it.*
@@ -80,7 +82,15 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
   <tbody>
     <tr>
       <td width="50%"><img src="docs/screenshots/03-controller-preview.png" width="100%" alt="A shovel shown inside a closed barrel"></td>
-      <td width="50%"><img src="docs/screenshots/04-active-search.png" width="100%" alt="A shovel in the loot preview beside the Active Search results"></td>
+      <td width="50%"><img src="docs/screenshots/09-active-search.png" width="100%" alt="Active Search showing the loot preview alongside the game tooltip"></td>
+    </tr>
+    <tr>
+      <th width="50%">Locked container</th>
+      <th width="50%">Active Search results</th>
+    </tr>
+    <tr>
+      <td width="50%"><img src="docs/screenshots/08-locked-chest.png" width="100%" alt="A locked chest with its contents hidden"></td>
+      <td width="50%"><img src="docs/screenshots/04-active-search.png" width="100%" alt="Loot preview beside the Active Search results"></td>
     </tr>
     <tr>
       <th width="50%">Junk filtering</th>
@@ -99,7 +109,7 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
 
 A crate containing only filtered clutter, such as a tin plate and a cooking pot, also counts as empty.
 
-The [junk filter](src/junk.json) uses 173 item icon IDs to identify selected clutter. **Plus still displays these items in the loot preview.**
+Both editions use the same [junk filter](src/core/junk.json). The development builds cover 183 icon IDs, including rotten fish, mugs, shears and selected empty bottles. A crate with a healing potion among the clutter still counts as worth opening. **Plus still displays these items in the loot preview.**
 
 **Nothing is removed or changed in the loot itself.** You can still open the container and take everything.
 
@@ -146,6 +156,8 @@ node build.js "D:\SteamLibrary\steamapps\common\Baldurs Gate 3\Data\Game.pak" --
 ```
 
 Lite and Plus are versioned independently in `project.json`. The build writes both packages to `dist/` and checks each package against its own version in `tests/`. Omit `--verify` when developing changes.
+
+Both editions share [the core](src/core). [Plus](src/plus) adds preview panels and world labels. See the [build guide](docs/BUILD.md) for individual components and Lite-only builds.
 
 ## Support the author
 

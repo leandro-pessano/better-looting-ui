@@ -8,13 +8,15 @@ const { createHash } = require('node:crypto');
 const { extract, xmlTree } = require('./tools/read');
 const { pack } = require('./tools/pack');
 const { versions, editions, author } = require('./project.json');
-const refs = require('./src/game.json');
-const colors = require('./src/colors.json');
-const junk = require('./src/junk.json');
+const refs = require('./src/core/game.json');
+const liteOnly = process.argv.includes('--lite');
+const addon = liteOnly ? null : require('./src/plus');
+const colors = addon?.colors ?? {};
+const junk = require('./src/core/junk.json');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const read = file => fs.readFileSync(path.join(__dirname, 'src', file), 'utf8');
 const packagePath = process.argv.slice(2).find(arg => !arg.startsWith('--')) || process.env.BG3_GAME_PAK ||
-  path.resolve(__dirname, '../work/Game.pak');
+  path.resolve(__dirname, 'Game.pak');
 const output = path.join(__dirname, 'dist');
 
 function encodeVersion(text) {
@@ -45,10 +47,22 @@ assert(junk.length && junk.every(icon => /^[\w.-]+$/.test(icon)));
 assert(Object.values(colors).every(color => /^#[A-F0-9]{6}$/i.test(color)));
 assert.notEqual(editions.Lite, editions.Plus);
 
-function render(name, parents = []) {
+function render(name, plus, args = {}, parents = []) {
   assert(!parents.includes(name), 'Circular include: ' + name);
+  const nested = (file, params = args) => render(file, plus, params, [...parents, name]);
+  const dir = name.split('/')[0];
   const template = read(name + '.xaml.in');
   const text = template.replace(/@@(\w+):([\w:]+)@@/g, (_, type, key) => {
+    if (type === 'core') return nested('core/' + key);
+    if (type === 'layout') {
+      const extension = plus && addon.layouts[key];
+      return nested(extension || 'core/' + key + 'Layout');
+    }
+    if (type === 'card' && plus) return addon.card(key, nested);
+    if (type === 'arg') {
+      assert(Object.hasOwn(args, key), 'Missing parameter ' + key + ' in ' + name);
+      return args[key];
+    }
     if (type === 'game') {
       const [id, start, size] = key.split(':');
       const part = game[id].slice(+start, +start + +size);
@@ -56,12 +70,23 @@ function render(name, parents = []) {
       return part;
     }
     if (type === 'include' || type === 'indent') {
-      const part = render(key, [...parents, name]);
+      const part = nested(dir + '/' + key);
       return type === 'indent' ? part.replaceAll('\n', '\n  ') : part;
     }
     if (type === 'junk') {
-      const rule = read('rule-' + key + '.in');
-      return junk.map(icon => rule.replace('@@icon@@', icon)).join('\n');
+      assert(plus || key === 'hide', 'Lite cannot import Plus rules');
+      const rule = read((key === 'hide' ? 'core/' : 'plus/') + 'rule-' + key + '.in');
+      // Small bottles A/B/E share their icon with rare blood elixirs.
+      return junk.map(icon => {
+        const trigger = rule.replace('@@icon@@', icon);
+        if (icon !== 'Items_CONS_Drink_Bottle_Small_A') return trigger;
+        const source = key === 'world' ? 'Item' : 'Object';
+        const setter = trigger.match(/<Setter [^>]+\/>/)[0];
+        return '<MultiDataTrigger><MultiDataTrigger.Conditions>' +
+          '<Condition Binding="{Binding ' + source + '.IconName}" Value="' + icon + '"/>' +
+          '<Condition Binding="{Binding ' + source + '.Rarity, FallbackValue=Rare}" Value="Common"/>' +
+          '</MultiDataTrigger.Conditions>' + setter + '</MultiDataTrigger>';
+      }).join('\n');
     }
     if (type === 'color') return _;
     throw Error('Unknown template token ' + _);
@@ -78,7 +103,7 @@ function metadata(edition, folder) {
       'Use Lite or Plus, never both.',
     Author: author, UUID: editions[edition], Folder: folder, Version64: encodeVersion(versions[edition])
   };
-  return read('meta.lsx.in').replace(/@@(\w+)@@/g, (_, key) =>
+  return read('core/meta.lsx.in').replace(/@@(\w+)@@/g, (_, key) =>
     fields[key].replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;'));
 }
 
@@ -87,18 +112,18 @@ function build(edition) {
   const prefix = 'Mods/' + folder + '/';
   const plus = edition === 'Plus';
   const files = new Map([['meta.lsx', metadata(edition, folder)]]);
-  const page = (file, template = path.basename(file)) =>
-    files.set('GUI/' + file + '.xaml', render(template));
-  page('Library/Lib_Controller');
-  page('Library/Lib_Keyboard');
-  page('Pages/ASLSNative', 'ASLSNative' + edition);
-  if (plus) {
-    page('Pages/ASLSWorldController');
-    page('Pages/ASLSWorldKeyboard');
+  // Keep the original archive order. Extensions may add files, never shadow core paths.
+  function add(file, dir) {
+    const target = 'GUI/' + file + '.xaml';
+    assert(!files.has(target), 'Duplicate page: ' + target);
+    files.set(target, render(dir + '/' + path.basename(file), plus));
   }
-  page('Resources/Resources');
-  page('StateMachines/Controller', 'Controller' + edition);
-  if (plus) page('StateMachines/Keyboard');
+  for (const file of ['Library/Lib_Controller', 'Library/Lib_Keyboard', 'Pages/ASLSNative'])
+    add(file, 'core');
+  if (plus) for (const file of addon.pages) add(file, 'plus');
+  add('Resources/Resources', 'core');
+  add('StateMachines/Controller', 'core');
+  if (plus) for (const file of addon.states) add(file, 'plus');
 
   for (const [file, xml] of files) {
     assert.equal(xmlTree(xml).children.length, 1, file);
@@ -122,13 +147,13 @@ function build(edition) {
 }
 
 fs.mkdirSync(output, { recursive: true });
-const built = Object.fromEntries(Object.keys(editions).map(key => [key, build(key)]));
+const built = Object.fromEntries((liteOnly ? ['Lite'] : Object.keys(editions)).map(key => [key, build(key)]));
 if (process.argv.includes('--verify')) {
   for (const [edition, digest] of Object.entries(built)) {
     const version = versions[edition];
     const expected = require('./tests/' + version + '.json')[edition];
     assert.equal(digest, expected, edition + ' ' + version + ' package hash mismatch');
   }
-  console.log('Both archives match the reference builds.');
+  console.log('Selected archives match their reference builds.');
 }
 

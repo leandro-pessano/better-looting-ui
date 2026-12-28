@@ -1,0 +1,6 @@
+     <ItemsControl ItemsSource="{Binding Tag, ElementName=@@arg:source@@}" ItemTemplate="{StaticResource ASLSPreviewSlot}" ItemContainerStyle="{StaticResource ASLSPreviewSlotPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" MaxHeight="@@arg:height@@" ClipToBounds="True" Focusable="False" IsHitTestVisible="False"/>
+     <TextBlock Text="{Binding Tag.Count, ElementName=@@arg:source@@, Converter={StaticResource AddConverter}, ConverterParameter=-@@arg:limit@@, StringFormat='{}+{0}'}" FontSize="{StaticResource ScaledSmallFontSize}" Foreground="{StaticResource TooltipColor.Secondary}" HorizontalAlignment="Right" Margin="0,4,4,0">
+       <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
+         <DataTrigger Binding="{Binding Tag.Count, ElementName=@@arg:source@@, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=@@arg:limit@@}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+       </Style.Triggers></Style></TextBlock.Style>
+     </TextBlock>

@@ -30,7 +30,7 @@
 <DataTrigger Binding="{Binding Object.CampSupplies, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"><Setter Property="Foreground" Value="@@color:supplies@@"/></DataTrigger>
 <DataTrigger Binding="{Binding Object.AlchemyCombinationType}" Value="IngredientsToExtract"><Setter Property="Foreground" Value="@@color:alchemy@@"/></DataTrigger>
 <DataTrigger Binding="{Binding Object.AlchemyCombinationType}" Value="ExtractToSolution"><Setter Property="Foreground" Value="@@color:alchemy@@"/></DataTrigger>
-@@junk:preview@@
+<DataTrigger Binding="{Binding Opacity, ElementName=ASLSPreviewItemIcon}" Value="0.50"><Setter Property="Foreground" Value="@@color:junk@@"/></DataTrigger>
 <DataTrigger Binding="{Binding Object.IsContainer, FallbackValue=True}" Value="True"><Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/></DataTrigger>
 <DataTrigger Binding="{Binding Object.IsEquipment, FallbackValue=True}" Value="True"><Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/></DataTrigger>
 <DataTrigger Binding="{Binding Object.IsStoryItem, FallbackValue=True}" Value="True"><Setter Property="Foreground" Value="{StaticResource TooltipColor.Title}"/></DataTrigger>

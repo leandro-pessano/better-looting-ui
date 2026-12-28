@@ -1,0 +1,4 @@
+   <b:Interaction.Behaviors><ls:InventoriesMergerBehavior x:Name="@@arg:prefix@@PreviewMerger" Inventories="{Binding Inventories}"/></b:Interaction.Behaviors>
+@@include:heading@@
+@@include:rows@@
+   </StackPanel></StackPanel></ls:LSNineSliceImage>

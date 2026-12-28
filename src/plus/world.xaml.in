@@ -1,4 +1,4 @@
-@@game:world:0:701@@			<DataTemplate.Resources>@@include:markers@@@@include:filter@@
+@@game:world:0:701@@			<DataTemplate.Resources>@@core:markers@@@@core:filter@@
 @@include:preview@@
 <DataTemplate x:Key="ASLSHighlightedMatchTemplate">
    <Border Width="1" Height="1">
@@ -20,22 +20,10 @@
 <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding IsContainer, FallbackValue=False}" Value="True"/><Condition Binding="{Binding HasLoot, FallbackValue=False}" Value="True"/><Condition Binding="{Binding IsMouseOver, ElementName=worldTooltipPanel}" Value="True"/><Condition Binding="{Binding InventoriesSlots.Count, ElementName=ASLSWorldRowPreviewMerger, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger></Style.Triggers></Style></Border.Style>
    
    <b:Interaction.Behaviors><ls:InventoriesMergerBehavior x:Name="ASLSWorldRowPreviewMerger" Inventories="{Binding Inventories}"/></b:Interaction.Behaviors>
-   <StackPanel><StackPanel>
-     <StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding LootInventory.Slots.Count, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger></Style.Triggers></Style></StackPanel.Style>
-     <ItemsControl ItemsSource="{Binding LootInventory.Slots}" ItemTemplate="{StaticResource ASLSPreviewSlot}" ItemContainerStyle="{StaticResource ASLSPreviewSlotPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" MaxHeight="216" ClipToBounds="True" Focusable="False" IsHitTestVisible="False"/>
-     <TextBlock Text="{Binding LootInventory.Slots.Count, Converter={StaticResource AddConverter}, ConverterParameter=-4, StringFormat='{}+{0}'}" FontSize="{StaticResource ScaledSmallFontSize}" Foreground="{StaticResource TooltipColor.Secondary}" HorizontalAlignment="Right" Margin="0,4,4,0">
-       <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
-         <DataTrigger Binding="{Binding LootInventory.Slots.Count, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=4}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-       </Style.Triggers></Style></TextBlock.Style>
-     </TextBlock>
-   </StackPanel><StackPanel>
-     <StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding LootInventory.Slots.Count, FallbackValue=0}" Value="0"/><Condition Binding="{Binding InventoriesSlots.Count, ElementName=ASLSWorldRowPreviewMerger, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=0}" Value="True"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/></MultiDataTrigger></Style.Triggers></Style></StackPanel.Style>
-     <ItemsControl ItemsSource="{Binding InventoriesSlots, ElementName=ASLSWorldRowPreviewMerger}" ItemTemplate="{StaticResource ASLSPreviewSlot}" ItemContainerStyle="{StaticResource ASLSPreviewSlotPresenter}" Template="{StaticResource ASLSMarkerItemsTemplate}" ItemsPanel="{StaticResource ASLSMarkerItemsPanel}" MaxHeight="216" ClipToBounds="True" Focusable="False" IsHitTestVisible="False"/>
-     <TextBlock Text="{Binding InventoriesSlots.Count, ElementName=ASLSWorldRowPreviewMerger, Converter={StaticResource AddConverter}, ConverterParameter=-4, StringFormat='{}+{0}'}" FontSize="{StaticResource ScaledSmallFontSize}" Foreground="{StaticResource TooltipColor.Secondary}" HorizontalAlignment="Right" Margin="0,4,4,0">
-       <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
-         <DataTrigger Binding="{Binding InventoriesSlots.Count, ElementName=ASLSWorldRowPreviewMerger, FallbackValue=0, Converter={StaticResource GreaterThanConverter}, ConverterParameter=4}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-       </Style.Triggers></Style></TextBlock.Style>
-     </TextBlock>
+   <StackPanel x:Name="ASLSWorldRowSource"><StackPanel.Style><Style TargetType="StackPanel"><Style.Triggers>
+@@card:inventory@@
+    </Style.Triggers></Style></StackPanel.Style><StackPanel>
+@@card:row@@
    </StackPanel></StackPanel>
  </Border></StackPanel>
                                 <Canvas Width="0" Height="0" Opacity="0" IsHitTestVisible="False" Focusable="False">

@@ -1,0 +1,8 @@
+   <ls:LSNineSliceImage Style="{StaticResource WorldTooltip9Slice}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Padding="18,12" IsHitTestVisible="False"><StackPanel Margin="16,10"><DockPanel x:Name="@@arg:prefix@@ContainerHeading" HorizontalAlignment="Stretch" LastChildFill="True" Margin="0,0,0,7" IsHitTestVisible="False"><DockPanel.Style><Style TargetType="DockPanel"><Style.Triggers>
+@@include:inventory@@
+    </Style.Triggers></Style></DockPanel.Style><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="14,0,0,0">
+@@include:gold@@
+  </StackPanel>
+  <Border DockPanel.Dock="Left" Width="42" Height="42" Margin="0,0,8,0" VerticalAlignment="Center" Background="{Binding Icon}" Visibility="{Binding Icon, Converter={StaticResource NullToCollapsedConverter}}"/>
+  <TextBlock ls:TextBlockFormatter.SourceText="{Binding Name}" FontSize="{StaticResource ScaledMediumFontSize}" Foreground="{StaticResource TooltipColor.Title}" VerticalAlignment="Center" TextAlignment="Left" HorizontalAlignment="Left" TextWrapping="Wrap"/>
+</DockPanel><StackPanel>
