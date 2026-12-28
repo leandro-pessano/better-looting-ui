@@ -19,7 +19,7 @@ Both editions work on crates and barrels that the game normally skips when highl
   <a href="https://github.com/leandro-pessano/better-looting-ui/releases/download/v1.1.0.1/BetterLootingUIPlus_cc2fd4ca-d92f-49fc-8da8-365363bfe62e.pak"><strong>Download Plus 1.1.0.1 (.pak)</strong></a>
 </p>
 
-> **In testing** · [Lite 1.0.0.56 and Plus 1.1.0.14](CHANGELOG.md) expand the junk filter. Plus also shows the gold value of a container’s contents. The downloads above and screenshots below are for the published versions.
+> **In testing** · [Lite 1.0.0.56 and Plus 1.1.0.14](CHANGELOG.md) expand the junk filter. Plus also shows the gold value of a container’s contents. The screenshots below include the new previews. The download links still point to the published versions.
 
 ## Better Looting UI Lite
 
@@ -81,16 +81,16 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
   </thead>
   <tbody>
     <tr>
-      <td width="50%"><img src="docs/screenshots/03-controller-preview.png" width="100%" alt="A shovel shown inside a closed barrel"></td>
-      <td width="50%"><img src="docs/screenshots/09-active-search.png" width="100%" alt="Active Search showing the loot preview alongside the game tooltip"></td>
+      <td width="50%"><img src="docs/screenshots/03-controller-preview.png" width="100%" alt="Controller preview of a Mouldering Casket with loot worth 71 gold"></td>
+      <td width="50%"><img src="docs/screenshots/09-active-search.png" width="100%" alt="Active Search showing all six stacks worth 71 gold beside the native tooltip"></td>
     </tr>
     <tr>
       <th width="50%">Locked container</th>
-      <th width="50%">Active Search results</th>
+      <th width="50%">Unlocked container</th>
     </tr>
     <tr>
       <td width="50%"><img src="docs/screenshots/08-locked-chest.png" width="100%" alt="A locked chest with its contents hidden"></td>
-      <td width="50%"><img src="docs/screenshots/04-active-search.png" width="100%" alt="Loot preview beside the Active Search results"></td>
+      <td width="50%"><img src="docs/screenshots/04-unlocked-chest.png" width="100%" alt="The unlocked Moss-Covered Chest reveals a Haste Helm and 106 gold"></td>
     </tr>
     <tr>
       <th width="50%">Junk filtering</th>
@@ -98,7 +98,7 @@ Plus includes all Lite features and adds loot previews, inventory icons and colo
     </tr>
     <tr>
       <td width="50%"><img src="docs/screenshots/05-junk-filter.png" width="100%" alt="A tin plate and a cooking pot in the preview of a crate marked (Empty)"></td>
-      <td width="50%"><img src="docs/screenshots/06-world-tooltips.png" width="100%" alt="Highlighted books and notes with icons and color-coded labels"></td>
+      <td width="50%"><img src="docs/screenshots/06-world-tooltips.png" width="100%" alt="Color-coded labels for a logbook, poison, an elixir and herbs"></td>
     </tr>
   </tbody>
 </table>
